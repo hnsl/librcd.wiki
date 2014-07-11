@@ -5,5 +5,5 @@ The documentation is split into eight parts, sorted to minimize downwards depend
 - [[Threading & fibers]]
 - [[Exceptions]]
 - [[Input/output]]
-- [[Datastructures]]
+- [[Data structures]]
 - [[Regular expressions]]
