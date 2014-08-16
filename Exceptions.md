@@ -9,7 +9,7 @@ Librcd includes its own implementation of exceptions, based on `setjmp`, and use
 The types are all powers of two - when catching exceptions you can bitwise-or several of them together to handle them in the same catch block. There are two predefined constants of this kind:
 
 - `exception_desync`: same as `exception_canceled | exception_inner_join_fail`. It is usual to have an empty catch block for this within any fiber that is expected to be cancelled, which absorbs the cancellation and immediately returns to indicate successful termination.
-- `exception_any`: for catching any type of exception (excluding exception_fatal). Use of this should generally be avoided.
+- `exception_any`: for catching any type of exception (excluding `exception_fatal`). Use of this should generally be avoided.
 
 The following example examplifies the syntax:
 
@@ -23,6 +23,8 @@ try {
 }
 ```
 
-The `finally` block executes before `catch`; apart from that, semantics generally match that of other languages. Braces after `try`, `finally` and `catch` are all optional.
+The `finally` block executes before `catch`; apart from that, semantics generally match those of other languages. Braces after `try`, `finally` and `catch` are all optional, and `finally` and `catch` blocks may appear in any order.
 
-TODO volatile / heap memory, throw/throw_fwd/etc., memory ownership, don't depend on state when an exception is thrown, uninterruptible, synchronization points.
+There is one quirk to be aware of: because the exception mechanism is based on `setjmp`, non-volatile local variables modified between `try` and `throw` are considered to have indeterminate values, and reading from them yields *undefined behavior*. (The reason for this is essentially that `longjmp` restores register state. See also section 7.13.2.1 of C99, and [this Stack Overflow question](http://stackoverflow.com/questions/7996825/why-volatile-works-for-setjmp-longjmp).) Thus, any memory that need to be accessed from within `finally`, or after a `catch`, and that may have been changed during `try`, must either be `volatile`-qualified or allocated on the heap. In practice, this case should not come up all that often, because a thrown exception generally indicates an inconsistent state that should not be read from.
+
+TODO throw/throw_fwd/etc., memory ownership, uninterruptible, synchronization points.
