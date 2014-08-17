@@ -11,11 +11,11 @@ The types are all powers of two - when catching exceptions you can bitwise-or se
 - `exception_desync`: same as `exception_canceled | exception_inner_join_fail`. It is usual to have an empty catch block for this within any fiber that is expected to be cancelled, which absorbs the cancellation and immediately returns to indicate successful termination.
 - `exception_any`: for catching any type of exception (excluding `exception_fatal`). Use of this should generally be avoided.
 
-The following example examplifies the syntax:
+The following code snippet examplifies the syntax:
 
 ```java
 try {
-    throw(exception_io, "an error occurred");
+    throw("an error occurred", exception_io);
 } finally {
     DBG("finally!");
 } catch(exception_io | exception_arg, e) {
