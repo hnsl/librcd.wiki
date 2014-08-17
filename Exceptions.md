@@ -25,7 +25,7 @@ try {
 
 The `finally` block executes before `catch`; apart from that, semantics generally match those of other languages. Braces after `try`, `finally` and `catch` are all optional, and `finally` and `catch` blocks may appear in any order.
 
-To throw an exception, either the macro `throw` or `throw_fwd` (for chained exceptions) is used. This calls **lwt_throw_new_exception**, which will unwind the stack until it reaches a matching `catch` block, executing `finally`s and freeing subheaps along the way. The exception message will be copied and imported into the `try` block's heap. In case of joined fibers, the *client* fiber will receive the exception, the server will be unharmed.
+To throw an exception, either the macro `throw` or `throw_fwd` (for chained exceptions) is used. This calls `lwt_throw_new_exception`, which will unwind the stack until it reaches a matching `catch` block, executing `finally`s and freeing subheaps along the way. The exception message will be copied and imported into the `try` block's heap. In case of joined fibers, the *client* fiber will receive the exception, the server will be unharmed.
 
 To make threading less raceful, `exception_cancel` exceptions will be thrown only at cancellation points. Those are: joining another fiber, blocking on IO, and calling `lwt_yield` or `lwt_cancellation_point`.
 Within an `uninterruptible` block, all cancellations - including within joined functions - are suppressed.
