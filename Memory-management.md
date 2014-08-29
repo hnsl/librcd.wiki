@@ -31,8 +31,21 @@ Temporary memory use within a function should generally not leak not outside of 
 
 As long as memory is used in a tree-like fashion, this works out well. Even in more complex cases, memory can almost always be assigned to some logical owner structure, and then that owner can carry a heap which is switched to when needed, and in which memory is managed. In the worst case, this devolves into doing usual C-style memory management on a single, "global" heap. This is prone to memory leaks, but is still viable if everything else fails.
 
-TODO freed memory poisoning?, usual error cases, transactional heaps
+Sometimes the case comes up when you want to perform some logical transaction and keep returned memory if it succeeds, but throw it away otherwise (if it throws an exception). For this, `sub_heap_txn` can help - it creates a new heap and merges it into the parent heap if the block exits normally. Here is an example pattern:
+
+```c
+switch_heap(target_heap) {
+    dict(fstr_t)* target_dict = fetch_target_heap();
+    sub_heap_txn(heap) switch_heap(heap) { // or switch_txn(heap)
+        fstr_t key = fallible_get_key();
+        fstr_t value = fallible_get_value();
+        dict_replace(target_dict, fstr_t, key, value);
+    }
+}
+```
 
 There exists a global heap which lives for the whole lifetime of the program (even after the main fiber has died), and can be switched to by using a `global_heap` block.
+
+When librcd is compiled in debug mode (with `-DDEBUG`), freed memory is overwritten with a 0xfefefefe pattern, and small allocated memory regions are initialized to 0xa0a0a0a0. This can be useful for tracking invalid memory accesses. `-DVM_DEBUG_GUARD_ZONE` and `-DVM_DEBUG_PAGE_AND_NOREUSE_ALLOCS` can also be useful in tracking things down, but they are too slow for general use. See **vm.c** for more details.
 
 <a name="note-1"></a>¹ Unfortunately this means that heaps are no longer consecutive memory areas with zero-cost freeing - rather, they are implemented on top of malloc.
