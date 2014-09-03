@@ -78,5 +78,5 @@ TODO
 
 You can build and run the unit tests for librcd to see if everything was
 installed correctly. Go to the librcd root folder and type:
-`occ -c -m otest`. This will compile the optimized unit tests for librcd.
+`occ -x`, `occ -c -m otest`. This will index librcd with occ and compile the optimized unit tests for librcd.
 The process should complete successfully. Then run `./build/librcd.self-otest`.
