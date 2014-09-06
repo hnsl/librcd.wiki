@@ -22,7 +22,7 @@ list_foreach(list, fstr_t, value)
     DBG(value);
 ```
 
-A vector data structure is currently missing (issue #8), but only because no strong need has come up.
+A vector data structure is currently missing ([issue #8](https://github.com/jumpstarter-io/librcd/issues/8)), but only because no strong need has come up.
 
 Because of the particular macro desugarings, there is a small detail to be aware of: if the first use of a dict type happens within a parameter list, the compiler will parse the struct type as local to the function, and generate warnings like "declaration of 'struct blah' will not be visible outside of this function" and "incompatible pointer types passing 'struct blah *' to parameter of type 'struct blah *'" (see [this Stack Overflow question](https://stackoverflow.com/questions/16831605/strange-compiler-warning-c-warning-struct-declared-inside-parameter-list)). In this case, just add a forward declaration of the struct near the top of the file:
 
