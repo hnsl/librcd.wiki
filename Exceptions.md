@@ -1,8 +1,8 @@
 Librcd includes its own implementation of exceptions, based on `setjmp`, and uses them frequently when it comes to threading and IO. Exceptions come with an exception type, a human-readable message, a backtrace, and sometimes other pieces of relevant information. The type can have one of a few pre-defined values (see **rcd.h** for more details):
 
-- `exception_io`: The most common exception type. It indicates actionable failures relating to the outside world, like clients sending invalid data, syscalls failing, or being unable to open files.
-- `exception_arg`: Indicates logical errors, like (release-mode) assertion failures. You should generally never try to recover from this sort of exception.
-- `exception_inner_join_fail`: Thrown when joining with a fiber that's either dead, or that gets cancelled while joined.
+- `exception_io`: The general exception type. (E.g. syscalls, I/O, parsing syntax error, end of file)
+- `exception_arg`: Internal broken guarantees, non fatal release-mode assertion failures. You should generally never try to expect or "handle" this exception and avoid writing code so this exception needs to be thrown.
+- `exception_join_race`: Thrown when joining with a fiber that's either dead, or gets cancelled while joined with. You should never attempt to catch it directly. Catch `exception_inner_join_fail` instead.
 - `exception_canceled`: Thrown at a cancellation point when the current fiber is cancelled.
 - `exception_fatal`: An uncatchable exception; throwing one will immediately terminate the program.
 
