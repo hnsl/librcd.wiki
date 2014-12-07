@@ -1,4 +1,4 @@
-Librcd includes its own implementation of exceptions, based on `setjmp`, and uses them frequently when it comes to threading and IO. Exceptions come with an exception type, a human-readable message, a backtrace, and sometimes other pieces of relevant information. The type can have one of a few pre-defined values (see **rcd.h** for more details):
+Librcd includes its own implementation of exceptions, based on `setjmp`, and uses them frequently when it comes to threading and IO. Exceptions come with an exception type, a human-readable message, a backtrace, and sometimes other pieces of relevant information. The type can have one of a few pre-defined values (see [rcd.h](https://github.com/jumpstarter-io/librcd/blob/master/include/rcd.h) for more details):
 
 - `exception_io`: The general exception type. (E.g. syscalls, I/O, parsing syntax error, end of file)
 - `exception_arg`: Internal broken guarantees, non fatal release-mode assertion failures. You should generally never try to expect or "handle" this exception and avoid writing code so this exception needs to be thrown.
