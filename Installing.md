@@ -24,10 +24,9 @@ for your shell otherwise.
 
 **Installing pyelftools**
 
-    cd /opt/pypy/
-    wget python-distribute.org/distribute_setup.py
-    pypy distribute_setup.py
-    /opt/pypy/bin/easy_install pyelftools
+    git clone https://github.com/eliben/pyelftools.git
+    cd pyelftools
+    pypy setup.py install
 
 **Installing occ**
 
