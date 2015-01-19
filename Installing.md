@@ -56,7 +56,7 @@ llvm installed you can just install it right away through `make install`.
 This will place it in `/usr/local/` by default.
 
 If you already have llvm installed you could simply choose to uninstall it
-(`pacman -R llvm`). This may however be undesirable a scenario where a higher
+(`pacman -R llvm`). This may however be undesirable if a higher
 version than 3.3 is currently installed. Your option in this case is either to:
  - Deal with having a lower version of llvm installed.
  - Use dual installs and select the right clang by having different env PATH
@@ -67,7 +67,7 @@ version than 3.3 is currently installed. Your option in this case is either to:
 
 To find out if the right llvm is used from the shell you can type
 `llc --help | grep librcd`. This should display information about the
-`-librcd-stack-segmentation` flag indicating support for it.
+`-librcd-stack-segmentation-fd` flag indicating support for it.
 
 ## Installing on Ubuntu
 
