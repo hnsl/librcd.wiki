@@ -30,7 +30,7 @@ for your shell otherwise.
 
 **Installing occ**
 
-    git clone git@github.com:jumpstarter-io/occ.git /usr/local/share/occ
+    git clone https://github.com/jumpstarter-io/occ.git /usr/local/share/occ
     ln -s /usr/local/share/occ/occ /usr/local/bin/occ
 
 You should now be able to run `occ` from the shell.
@@ -71,7 +71,56 @@ To find out if the right llvm is used from the shell you can type
 
 ## Installing on Ubuntu
 
-TODO
+This guide assumes you have `/usr/local/bin` in your PATH. Consult the rc file
+for your shell otherwise.
+
+**Installing packaged dependencies**
+
+    apt-get install bash git yasm python3 php5-cli pypy svn libxml2-dev g++
+
+**Installing pyelftools**
+
+    git clone https://github.com/eliben/pyelftools.git
+    cd pyelftools
+    pypy setup.py install
+
+**Installing occ**
+
+    git clone https://github.com/jumpstarter-io/occ.git /usr/local/share/occ
+    ln -s /usr/local/share/occ/occ /usr/local/bin/occ
+
+You should now be able to run `occ` from the shell.
+
+**Installing llvm/librcd_33 fork**
+
+    git clone https://github.com/jumpstarter-io/llvm.git /opt/llvm
+    cd /opt/llvm
+    git checkout librcd_33
+    git submodule update --init --recursive
+    ./configure
+    # in fish shell
+        make -j (grep -c \^processor /proc/cpuinfo)
+    # OR in bash shell
+        make -j `grep -c \^processor /proc/cpuinfo`
+
+At this point you would want to install this custom librcd branch of llvm 3.3
+(clang, etc). How this is done depends on your system. If you don't have
+llvm installed you can just install it right away through `make install`.
+This will place it in `/usr/local/` by default.
+
+If you already have llvm installed you could simply choose to uninstall it
+(`apt-get remove llvm`). This may however be undesirable if a higher
+version than 3.3 is currently installed. Your option in this case is either to:
+ - Deal with having a lower version of llvm installed.
+ - Use dual installs and select the right clang by having different env PATH
+   depending on what you are doing.
+ - Contribute to librcd by testing, porting and writing patches for a newer
+   version of llvm. This includes contacting the llvm devs and trying to get
+   the patches upstreamed so librcd support becomes official.
+
+To find out if the right llvm is used from the shell you can type
+`llc --help | grep librcd`. This should display information about the
+`-librcd-stack-segmentation-fd` flag indicating support for it.
 
 ## Testing if librcd was installed correctly.
 
