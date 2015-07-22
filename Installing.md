@@ -97,7 +97,7 @@ You should now be able to run `occ` from the shell.
     cd /opt/llvm
     git checkout librcd_33
     git submodule update --init --recursive
-    ./configure
+    ./configure --enable-optimized
     # in fish shell
         make -j (grep -c \^processor /proc/cpuinfo)
     # OR in bash shell
