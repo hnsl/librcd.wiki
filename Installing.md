@@ -76,7 +76,7 @@ for your shell otherwise.
 
 **Installing packaged dependencies**
 
-    apt-get install bash git yasm python3 php5-cli pypy svn libxml2-dev g++
+    apt-get install bash git yasm python3 php5-cli pypy subversion libxml2-dev g++
 
 **Installing pyelftools**
 
