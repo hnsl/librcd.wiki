@@ -1,4 +1,4 @@
-{Rehosted as a wiki page since https://blog.jumpstarter.io/ is dead.}
+{Rehosted as a wiki page since https://blog.jumpstarter.io/ is dead. Original blog post by Hannes Landeholm.}
 
 I'd like to announce the open sourcing of librcd, a library that I have developed at my startup Jumpstarter since 2012. Librcd was initially a C library but it grew into a C dialect. Its design is inspired by Erlang, Go, D, Rust, CSP concurrency and functional programming in general.
 
